@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextSolve | Practice Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="recommendations.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="#dashboard">NextSolve</a>
+
+        <nav aria-label="Main navigation">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#practice">Practice</a>
+        </nav>
+    </aside>
+
+    <main id="dashboard">
+        <h1>Practice dashboard</h1>
+
+        <section class="profile-card" aria-label="Codeforces profile">
+    <form id="cf-form">
+        <label for="cf-handle">Codeforces handle</label>
+        <input id="cf-handle" type="text" required
+               placeholder="Enter your handle"
+               autocapitalize="none" spellcheck="false">
+        <button id="cf-connect" type="submit">Connect</button>
+        <p id="cf-status" role="status"></p>
+    </form>
+
+    <div>
+        <span class="label">Profile</span>
+        <strong id="cf-name">—</strong>
+    </div>
+
+    <div>
+        <span class="label">Current rating</span>
+        <strong id="cf-rating">—</strong>
+    </div>
+</section>
+
+        <section id="practice" aria-labelledby="practice-title">
+            <h2 id="practice-title">Choose a topic</h2>
+
+            <label for="topic">What do you want to practise?</label>
+            <select id="topic">
+    <optgroup label="Common practice topics">
+        <option value="greedy" selected>Greedy</option>
+        <option value="implementation">Implementation</option>
+        <option value="brute force">Brute force</option>
+        <option value="sortings">Sorting</option>
+        <option value="binary search">Binary search</option>
+        <option value="two pointers">Two pointers</option>
+        <option value="constructive algorithms">Constructive algorithms</option>
+    </optgroup>
+
+    <optgroup label="Algorithm techniques">
+        <option value="dp">Dynamic programming</option>
+        <option value="divide and conquer">Divide and conquer</option>
+        <option value="meet-in-the-middle">Meet in the middle</option>
+        <option value="ternary search">Ternary search</option>
+        <option value="bitmasks">Bitmasks</option>
+    </optgroup>
+
+    <optgroup label="Data structures and strings">
+        <option value="data structures">Data structures</option>
+        <option value="dsu">Disjoint set union (DSU)</option>
+        <option value="strings">Strings</option>
+        <option value="hashing">Hashing</option>
+        <option value="string suffix structures">String suffix structures</option>
+        <option value="expression parsing">Expression parsing</option>
+    </optgroup>
+
+    <optgroup label="Graphs and trees">
+        <option value="graphs">Graphs</option>
+        <option value="trees">Trees</option>
+        <option value="dfs and similar">Depth-first search and similar techniques</option>
+        <option value="shortest paths">Shortest paths</option>
+        <option value="flows">Network flows</option>
+        <option value="graph matchings">Graph matching</option>
+        <option value="2-sat">2-SAT</option>
+    </optgroup>
+
+    <optgroup label="Mathematics">
+        <option value="math">Math</option>
+        <option value="number theory">Number theory</option>
+        <option value="combinatorics">Combinatorics</option>
+        <option value="probabilities">Probability</option>
+        <option value="geometry">Geometry</option>
+        <option value="matrices">Matrices</option>
+        <option value="fft">Fast Fourier transform (FFT)</option>
+        <option value="chinese remainder theorem">Chinese remainder theorem</option>
+        <option value="games">Game theory</option>
+    </optgroup>
+
+    <optgroup label="Other problem types">
+        <option value="interactive">Interactive</option>
+        <option value="communication">Communication</option>
+        <option value="schedules">Scheduling</option>
+        <option value="*special">Special problems</option>
+    </optgroup>
+</select>
+
+            <article class="problem-card">
+                <button type="button" id="pick-another" hidden>Pick another</button>
+                <p class="eyebrow">Recommended problem</p>
+                <h3 id="problem-name">Twins</h3>
+                <p id="problem-meta">Codeforces 160A · Rating 900</p>
+                <p id="problem-reason">
+                    Practise choosing the largest coins first and reasoning
+                    about why that choice works.
+                </p>
+                <a id="problem-link" class="action"
+                   href="https://codeforces.com/problemset/problem/160/A"
+                   target="_blank" rel="noopener">
+                    Open problem ↗
+                </a>
+                
+            </article>
+        </section>
+    </main>
+</body>
+</html>
