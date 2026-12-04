@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NextSolve | Lessons</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+
+    <script src="lessons.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <a class="brand" href="dashboard.html">NextSolve</a>
+
+        <nav aria-label="Main navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="index.html">Practice</a>
+            <a href="lessons.html" aria-current="page">Lessons</a>
+        </nav>
+
+    </aside>
+
+    <main class="learning-page">
+
+        <div id="lesson-library">
+
+            <header class="learning-header">
+                <h1>Lessons</h1>
+                <p>Learn algorithms and build your competitive programming skills.</p>
+            </header>
+
+            <section class="learning-banner">
+
+                <div>
+                    <span class="banner-label">YOUR LEARNING PROGRESS</span>
+                    <h2 id="progress-title">Start learning</h2>
+                    <p id="progress-text"></p>
+
+                    <div class="progress-track">
+                        <div id="overall-progress"></div>
+                    </div>
+                </div>
+
+                <div id="progress-percent">0%</div>
+
+            </section>
+
+            <section id="continue-section" hidden>
+                <h2>Continue learning</h2>
+                <div id="continue-card"></div>
+            </section>
+
+            <section id="recommended-section">
+                <h2>Recommended for you</h2>
+                <p id="recommendation-info"></p>
+                <div class="topic-grid" id="recommended-topics"></div>
+            </section>
+
+            <section>
+
+                <h2>Explore all topics</h2>
+
+                <div class="lesson-filters">
+
+                    <input
+                        type="search"
+                        id="lesson-search"
+                        placeholder="Search algorithms and topics..."
+                        aria-label="Search lessons"
+                    >
+
+                    <select id="difficulty-filter" aria-label="Difficulty">
+                        <option value="all">All difficulties</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+
+                </div>
+
+                <div class="topic-grid" id="all-topics"></div>
+
+            </section>
+
+        </div>
+
+        <article id="lesson-reader" hidden>
+
+            <button id="back-to-lessons" type="button">
+                ← All lessons
+            </button>
+
+            <span id="reader-level"></span>
+
+            <h1 id="reader-title"></h1>
+
+            <div class="reader-card">
+
+                <h2>Concept</h2>
+                <p id="reader-concept"></p>
+
+                <h2>Worked example</h2>
+                <p id="reader-example"></p>
+
+                <h2>Try it yourself</h2>
+                <p id="reader-question"></p>
+
+                <details id="answer-box">
+                    <summary>Reveal answer</summary>
+                    <p id="reader-answer"></p>
+                </details>
+
+                <div class="reader-actions">
+                    <button id="complete-lesson" type="button">
+                        Mark as completed
+                    </button>
+
+                    <a id="practice-topic" href="index.html">
+                        Practise this topic →
+                    </a>
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+</body>
+</html>

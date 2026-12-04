@@ -25,25 +25,66 @@ async function readCodeforces(method, params = {}) {
     return data.result;
 }
 
-async function loadSolvedIds(handle) {
-    const solved = new Set();
+async function loadSolvedIds(handle, onProgress = () => {}) {
+    const key = `nextsolve.solved.v1.${handle.toLowerCase()}`;
     const pageSize = 1000;
+    const oneDay = 24 * 60 * 60 * 1000;
+    let cached = null;
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (
+            saved &&
+            Array.isArray(saved.solved) &&
+            Number.isSafeInteger(saved.newestId) &&
+            Date.now() - saved.fullScanAt < oneDay
+        ) {
+            cached = saved;
+        }
+    } catch {
+        // A full scan also works when browser storage is unavailable.
+    }
+
+    const solved = new Set(cached?.solved ?? []);
+    let newestId = null;
+    let checked = 0;
 
     for (let from = 1; ; from += pageSize) {
-        const submissions = await readCodeforces("user.status", {
+        onProgress(checked);
+
+        const page = await readCodeforces("user.status", {
             handle,
             from,
             count: pageSize
         });
 
-        for (const submission of submissions) {
+        if (from === 1 && page.length > 0) newestId = page[0].id;
+
+        for (const submission of page) {
             if (submission.verdict === "OK") {
                 solved.add(problemId(submission.problem));
             }
         }
 
-        if (submissions.length < pageSize) return solved;
+        checked += page.length;
+        const reachedSavedHistory =
+            cached && page.some(submission => submission.id === cached.newestId);
+
+        if (reachedSavedHistory || page.length < pageSize) break;
     }
+
+    // Save only after every required page has loaded successfully.
+    try {
+        localStorage.setItem(key, JSON.stringify({
+            newestId,
+            solved: [...solved],
+            fullScanAt: cached?.fullScanAt ?? Date.now()
+        }));
+    } catch {
+        // The current session can still use the completed scan.
+    }
+
+    return solved;
 }
 
 async function loadCatalogue() {

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextSolve | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html">NextSolve</a>
+        <nav aria-label="Main navigation">
+            <a href="dashboard.html" aria-current="page">Dashboard</a>
+            <a href="index.html">Practice</a>
+            <a href="lessons.html">Lessons</a>
+        </nav>
+    </aside>
+
+    <main class="dashboard-home">
+        <h1>Dashboard</h1>
+
+        <section class="dashboard-profile" aria-labelledby="dashboard-handle">
+            <div>
+                <p class="dashboard-label">Codeforces profile</p>
+                <h2 id="dashboard-handle">Welcome to NextSolve</h2>
+                <p id="dashboard-summary">Connect your handle on the practice page.</p>
+            </div>
+            <div>
+                <p class="dashboard-label">Last known rating</p>
+                <strong id="dashboard-rating">—</strong>
+            </div>
+        </section>
+
+        <section class="dashboard-session" aria-labelledby="session-title">
+            <p class="dashboard-label">Last opened problem</p>
+            <h2 id="session-title">Start your first practice session</h2>
+            <p id="session-detail">Choose a topic and open a recommendation to see it here.</p>
+            <a id="resume-link" hidden>Reopen problem ↗</a>
+        </section>
+
+        <a class="dashboard-practice-link" href="index.html">Go to practice →</a>
+    </main>
+
+    <script>
+        try {
+            const profile = JSON.parse(localStorage.getItem("nextsolve.dashboard.profile"));
+
+            if (profile?.handle) {
+                document.getElementById("dashboard-handle").textContent = profile.handle;
+                document.getElementById("dashboard-rating").textContent =
+                    profile.rating ?? "Unrated";
+                document.getElementById("dashboard-summary").textContent =
+                    "Last connected on this device.";
+
+                const key = "nextsolve.dashboard.last." + profile.handle.toLowerCase();
+                const last = JSON.parse(localStorage.getItem(key));
+
+                if (last && /^\d+$/.test(last.contestId) && /^[a-z0-9]+$/i.test(last.index)) {
+                    document.getElementById("session-title").textContent = last.name;
+                    document.getElementById("session-detail").textContent =
+                        `Codeforces ${last.contestId}${last.index} · ${last.topic}`;
+
+                    const link = document.getElementById("resume-link");
+                    link.href = `https://codeforces.com/problemset/problem/${last.contestId}/${last.index}`;
+                    link.hidden = false;
+                }
+            }
+        } catch {
+            // The dashboard still works with its default content.
+        }
+    </script>
+</body>
+</html>
